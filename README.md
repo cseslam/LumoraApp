@@ -2,6 +2,7 @@
 
 Open-source modern WPF UI & Shell framework (`LumoraWpf`) paired with an interactive desktop showcase (`LumoraApp`) built on `.NET 10` (`net10.0-windows`).
 
+> **Download App (Releases):** [github.com/cseslam/LumoraApp/releases/latest](https://github.com/cseslam/LumoraApp/releases/latest)  
 > **Live Documentation:** [lumora.scoped.workers.dev/lumoraapp-docs.html](https://lumora.scoped.workers.dev/lumoraapp-docs.html)  
 > **Library Integration Guide (EN / AR):** [`LumoraWpf/README.md`](LumoraWpf/README.md)
 
@@ -20,7 +21,7 @@ Open-source modern WPF UI & Shell framework (`LumoraWpf`) paired with an interac
 
 ## Quick Start
 
-1. Clone or download this repository and open `LumoraApp.csproj` in Visual Studio (or run `dotnet run`).
+1. Download the ready-to-run build from [GitHub Releases](https://github.com/cseslam/LumoraApp/releases/latest), or clone this repository and open `LumoraApp.csproj` in Visual Studio (`dotnet run`).
 2. To reuse the framework in your own WPF project, copy the [`LumoraWpf/`](LumoraWpf/) folder and follow the copy-paste steps in [`LumoraWpf/README.md`](LumoraWpf/README.md).
 
 ## License
@@ -35,5 +36,6 @@ Released under the [MIT License](LICENSE) — free for personal and commercial u
 
 - **10 وحدات معمارية متكاملة:** الثيمات الفاتحة والداكنة، التدويل الفوري (`RTL/LTR`)، شريط العنوان المخصص، أيقونة شريط المهام والإقلاع، نوافذ `ModalDialog` و`MsgBox` و`ReportWindow`، الشريط الجانبي المتحرك، ومحرك الفوكس والتلميحات.
 - **معرض يضم 141 أيقونة متجهة:** بحث وتصنيف فوري ونسخ كود `Data` أو `XAML` بضغطة واحدة.
+- **تحميل التطبيق الجاهز (Releases):** [github.com/cseslam/LumoraApp/releases/latest](https://github.com/cseslam/LumoraApp/releases/latest)
 - **الدليل الكامل على الموقع:** [lumora.scoped.workers.dev/lumoraapp-docs.html](https://lumora.scoped.workers.dev/lumoraapp-docs.html)
 - **دليل المطور لدمج المكتبة:** [`LumoraWpf/README.md`](LumoraWpf/README.md)

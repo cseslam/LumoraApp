@@ -1,0 +1,670 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=mscorlib">
+
+    <!-- Design-time & Default English LTR Fallback Strings (Runtime Arabic/English applied via LumoraCore.ApplyLanguage) -->
+    <sys:String x:Key="app_WindowTitle">Lumora</sys:String>
+    <sys:String x:Key="app_NavMenu">Menu</sys:String>
+    <sys:String x:Key="app_NavDemo">Demo</sys:String>
+    <sys:String x:Key="app_NavSidebar">Sidebar</sys:String>
+    <sys:String x:Key="app_NavArchitecture">Architecture</sys:String>
+    <sys:String x:Key="app_NavIcons">Icons</sys:String>
+    <sys:String x:Key="app_NavAbout">About</sys:String>
+    <sys:String x:Key="app_NavExit">Exit App</sys:String>
+
+    <sys:String x:Key="app_TagShell">TitleBar + Languages + Themes + System Tray</sys:String>
+    <sys:String x:Key="app_TagModals">Popups &amp; Modals + Drag &amp; Resize + Standalone Windows</sys:String>
+    <sys:String x:Key="app_TagControls">Inputs + Dropdown Menus + Rounded Tables &amp; Lists</sys:String>
+    <sys:String x:Key="app_TagFocus">Modern Focus Engine &amp; Clean Restoration</sys:String>
+
+    <sys:String x:Key="app_LblLang">Language</sys:String>
+    <sys:String x:Key="app_LblTheme">Theme</sys:String>
+    <sys:String x:Key="app_LblSystem">System</sys:String>
+    <sys:String x:Key="app_LblLight">Light</sys:String>
+    <sys:String x:Key="app_LblDark">Dark</sys:String>
+    <sys:String x:Key="app_LblTray">System Tray</sys:String>
+    <sys:String x:Key="app_LblStartup">Auto Startup</sys:String>
+    <sys:String x:Key="app_LblCaptionStyle">Caption Buttons</sys:String>
+    <sys:String x:Key="app_LblClassic">Classic</sys:String>
+    <sys:String x:Key="app_LblRounded">Rounded</sys:String>
+    <sys:String x:Key="app_LblAppMenu">App Menu</sys:String>
+    <sys:String x:Key="app_LblNone">None</sys:String>
+    <sys:String x:Key="app_LblIconArrow">Arrow</sys:String>
+    <sys:String x:Key="app_LblDots">Dots</sys:String>
+    <sys:String x:Key="app_StateVisible">Visible</sys:String>
+    <sys:String x:Key="app_StateHidden">Hidden</sys:String>
+    <sys:String x:Key="app_StateEnabled">Enabled</sys:String>
+    <sys:String x:Key="app_StateDisabled">Disabled</sys:String>
+
+    <sys:String x:Key="app_TipLang">Switch interface language and automatic RTL / LTR direction</sys:String>
+    <sys:String x:Key="app_TipTheme">Toggle theme palette with instant window border sync</sys:String>
+    <sys:String x:Key="app_TipCaptionStyle">Switch TitleBar caption buttons between full-height Classic and Rounded inset</sys:String>
+    <sys:String x:Key="app_TipAppMenu">Switch TitleBar AppMenu style: None, Icon + Arrow, or Leading 3-Dots</sys:String>
+    <sys:String x:Key="app_TipTray">Show or hide the System Tray icon</sys:String>
+    <sys:String x:Key="app_TipStartup">Enable or disable background launch with Windows</sys:String>
+
+    <sys:String x:Key="app_BtnModal">In-Window Modal</sys:String>
+    <sys:String x:Key="app_SubModal">ModalDialog Card</sys:String>
+    <sys:String x:Key="app_BtnMsgBox">Lumora MsgBox</sys:String>
+    <sys:String x:Key="app_SubMsgBox">Rounded Dialog</sys:String>
+    <sys:String x:Key="app_BtnReport">Operations Report</sys:String>
+    <sys:String x:Key="app_SubReport">ReportWindow View</sys:String>
+    <sys:String x:Key="app_BtnSysMsg">System Message</sys:String>
+    <sys:String x:Key="app_SubSysMsg">Standard Win32</sys:String>
+    <sys:String x:Key="app_TipModal">Open clamped draggable and corner-resizable ModalDialog</sys:String>
+    <sys:String x:Key="app_TipMsgBox">Show custom rounded Lumora MsgBox dialog</sys:String>
+    <sys:String x:Key="app_TipReport">Open built-in ReportWindow diagnostics viewer</sys:String>
+    <sys:String x:Key="app_TipSysMsg">Show standard Win32 MessageBox for comparison</sys:String>
+
+    <sys:String x:Key="app_TxtDemo">Standard TextBox — Try right-clicking here</sys:String>
+    <sys:String x:Key="app_TipTxtDemo">Opens bilingual modern context menu</sys:String>
+    <sys:String x:Key="app_TipTxtKey">LTR-protected input for keys and serial codes</sys:String>
+    <sys:String x:Key="app_ChkAutoSync">Enable automatic sync</sys:String>
+    <sys:String x:Key="app_BtnSave">Save Changes</sys:String>
+    <sys:String x:Key="app_TipSave">Apply and save current settings</sys:String>
+    <sys:String x:Key="app_BtnOptions">Options</sys:String>
+    <sys:String x:Key="app_TipOptions">Modern dropdown menu with vector icons</sys:String>
+    <sys:String x:Key="app_MenuRefresh">Refresh List</sys:String>
+    <sys:String x:Key="app_MenuExport">Export Data</sys:String>
+    <sys:String x:Key="app_MenuReset">Reset Defaults</sys:String>
+    <sys:String x:Key="app_BtnRows">Rows: 2 / 12</sys:String>
+    <sys:String x:Key="app_TipRows">Toggle row count to test scrollbar visibility and column auto-fit</sys:String>
+
+    <sys:String x:Key="app_FocusHint">Press Tab for rounded modern focus glow, or click outside to clear.</sys:String>
+    <sys:String x:Key="app_BtnPrev">Previous</sys:String>
+    <sys:String x:Key="app_BtnNext">Next</sys:String>
+    <sys:String x:Key="app_BtnApply">Apply</sys:String>
+    <sys:String x:Key="app_BtnDisabled">Disabled</sys:String>
+    <sys:String x:Key="app_StatusReady">Status: LumoraWpf showcase is ready. Interact with any component.</sys:String>
+
+    <sys:String x:Key="app_LabSidebarTitle">Sidebar Customization &amp; Modes (Section 9)</sys:String>
+    <sys:String x:Key="app_LabExpandTitle">Expand / Collapse Sidebar</sys:String>
+    <sys:String x:Key="app_LabExpandDesc">Smoothly animates sidebar width between Icon Rail (52px) and Labeled (168px) modes</sys:String>
+    <sys:String x:Key="app_LabToolTipTitle">Sidebar ToolTip Style</sys:String>
+    <sys:String x:Key="app_LabToolTipDesc">Switch between pointer arrow card (Default) and plain floating card without arrow</sys:String>
+    <sys:String x:Key="app_LabTipArrow">With Arrow</sys:String>
+    <sys:String x:Key="app_LabTipPlain">No Arrow</sys:String>
+    <sys:String x:Key="app_LabSelTitle">Active Selection Indicator Style</sys:String>
+    <sys:String x:Key="app_LabSelDesc">Switch between vertical Accent bar + highlight pill (Default) or highlight pill only</sys:String>
+    <sys:String x:Key="app_LabSelBar">Bar + Pill</sys:String>
+    <sys:String x:Key="app_LabSelFill">Pill Only</sys:String>
+
+    <sys:String x:Key="app_LabMotionTitle">3-Option SegmentedSwitch — Layout Density (Section 6)</sys:String>
+    <sys:String x:Key="app_LabSegDesc">Supports 3 animated options with automatic RTL mirroring — switch modes to preview live card padding and spacing:</sys:String>
+    <sys:String x:Key="app_LabModeAuto">Auto</sys:String>
+    <sys:String x:Key="app_LabModeCompact">Compact</sys:String>
+    <sys:String x:Key="app_LabModeWide">Wide</sys:String>
+    <sys:String x:Key="app_LabDemoCard1">Preview Card 1</sys:String>
+    <sys:String x:Key="app_LabDemoCard2">Preview Card 2</sys:String>
+    <sys:String x:Key="app_LabDemoCard3">Preview Card 3</sys:String>
+    <sys:String x:Key="app_LabDemoSub">Responsive padding &amp; gap</sys:String>
+
+    <sys:String x:Key="app_GuideTitle">LumoraWpf Modular Architecture (10 Sections)</sys:String>
+    <sys:String x:Key="app_GuideSub">Drop-in reusable WPF library folder (LumoraWpf) with unified APIs for every shell and UI feature</sys:String>
+
+    <sys:String x:Key="app_ModalTitle">In-Window Modal (ModalDialog)</sys:String>
+    <sys:String x:Key="app_ModalHeader">Welcome to the Modern ModalDialog!</sys:String>
+    <sys:String x:Key="app_ModalBody">• Drag freely from the header bar with automatic viewport clamping.&#x0a;• Drag the bottom corner grip to resize smoothly within window bounds.&#x0a;• Press Escape or (✕) to close and restore clean focus automatically.</sys:String>
+
+    <!-- Info & Open Source Attribution Strings -->
+    <sys:String x:Key="app_InfoAppName">LumoraWpf</sys:String>
+    <sys:String x:Key="app_InfoVersion">v1.0.0</sys:String>
+    <sys:String x:Key="app_InfoReleaseDate">Nov 2026</sys:String>
+    <sys:String x:Key="app_InfoBadgeOss">Open Source • MIT</sys:String>
+    <sys:String x:Key="app_InfoDesc">Free and open-source modern WPF UI &amp; shell framework for public use — Dark/Light themes, RTL/LTR localization, custom TitleBar, dialogs, and animated sidebar.</sys:String>
+    <sys:String x:Key="app_InfoCopyright">© 2026 Eslam Abdelaziz Elsayed Abdallah (Lumora) — Free for public use with attribution</sys:String>
+    <sys:String x:Key="app_InfoDevTag">Developer &amp; Attribution</sys:String>
+    <sys:String x:Key="app_InfoDevName">Eslam Abdelaziz Elsayed Abdallah</sys:String>
+    <sys:String x:Key="app_InfoDevRole">Software Developer &amp; .NET / WPF Specialist</sys:String>
+    <sys:String x:Key="app_InfoSiteLabel">Website</sys:String>
+    <sys:String x:Key="app_InfoEmailLabel">Email</sys:String>
+    <sys:String x:Key="app_InfoGitHubLabel">GitHub</sys:String>
+    <sys:String x:Key="app_InfoFacebookLabel">Facebook</sys:String>
+    <sys:String x:Key="app_InfoTipWebsite">Lumora Website</sys:String>
+    <sys:String x:Key="app_InfoTipEmail">Support &amp; Contact Email</sys:String>
+    <sys:String x:Key="app_InfoLicTag">Open Source License &amp; Redistribution</sys:String>
+    <sys:String x:Key="app_InfoLicBadge">MIT License</sys:String>
+    <sys:String x:Key="app_InfoPermFreeTitle">Free &amp; Public Use</sys:String>
+    <sys:String x:Key="app_InfoPermFreeDesc">Anyone may freely use, copy, and reuse parts of the code in personal or commercial projects at zero cost.</sys:String>
+    <sys:String x:Key="app_InfoPermModTitle">Modify &amp; Customize Freely</sys:String>
+    <sys:String x:Key="app_InfoPermModDesc">Feel free to adapt, extend, and customize the styles and engines to match your own application design.</sys:String>
+    <sys:String x:Key="app_InfoPermAttrTitle">Attribution on Redistribution</sys:String>
+    <sys:String x:Key="app_InfoPermAttrDesc">When republishing or redistributing the template or substantial portions, retain the license notice and credit: Eslam Abdelaziz Elsayed Abdallah (Lumora).</sys:String>
+    <sys:String x:Key="app_InfoBtnViewLic">View MIT License</sys:String>
+    <sys:String x:Key="app_InfoBtnCopyAttr">Copy Attribution</sys:String>
+    <sys:String x:Key="app_InfoLicModalTitle">MIT License Text — LumoraWpf</sys:String>
+    <sys:String x:Key="app_InfoBtnCopyFullLic">Copy Full Text</sys:String>
+    <sys:String x:Key="app_InfoClose">Close</sys:String>
+
+    <sys:String x:Key="app_IconsTitle">Open Source Vector Icons Gallery</sys:String>
+    <sys:String x:Key="app_IconsSub">Unified catalog of Path &amp; Geometry vector icons — sorted, categorized, and ready to copy.</sys:String>
+    <sys:String x:Key="app_IconsSearchHint">Search by name, ID, Fill, Stroke, or Composite...</sys:String>
+    <sys:String x:Key="app_IconsCatAll">All</sys:String>
+    <sys:String x:Key="app_IconsCatNav">Navigation &amp; Layout</sys:String>
+    <sys:String x:Key="app_IconsCatWindow">Window &amp; Exit</sys:String>
+    <sys:String x:Key="app_IconsCatActions">Actions &amp; Files</sys:String>
+    <sys:String x:Key="app_IconsCatStatus">Status &amp; Themes</sys:String>
+    <sys:String x:Key="app_IconsCatSocial">Social &amp; Links</sys:String>
+    <sys:String x:Key="app_IconsEmpty">No icons match your current filter.</sys:String>
+    <sys:String x:Key="app_IconsCount">141 icons</sys:String>
+    <sys:String x:Key="app_IconsCollapseAll">Collapse All</sys:String>
+    <sys:String x:Key="app_IconsExpandAll">Expand All</sys:String>
+    <sys:String x:Key="app_TipTitleMore">Quick TitleBar Menu</sys:String>
+    <sys:String x:Key="app_MenuToggleSidebar">Toggle Sidebar</sys:String>
+    <sys:String x:Key="app_MenuTheme">Theme</sys:String>
+    <sys:String x:Key="app_MenuLanguage">Language</sys:String>
+    <sys:String x:Key="app_MenuTopmost">Always on Top</sys:String>
+    <sys:String x:Key="app_MenuHideToTray">Hide to Tray</sys:String>
+    <sys:String x:Key="app_MenuReport">Operations Report</sys:String>
+
+    <!-- Coded Vector Icon Geometries -->
+    <Geometry x:Key="Icon_Showcase">M3,3 H11 V13 H3 Z M3,15 H11 V21 H3 Z M13,3 H21 V9 H13 Z M13,11 H21 V21 H13 Z</Geometry>
+    <Geometry x:Key="Icon_Dashboard_Round">M4.5,3 H9.5 A1.5,1.5 0 0 1 11,4.5 V11.5 A1.5,1.5 0 0 1 9.5,13 H4.5 A1.5,1.5 0 0 1 3,11.5 V4.5 A1.5,1.5 0 0 1 4.5,3 Z M4.5,15 H9.5 A1.5,1.5 0 0 1 11,16.5 V19.5 A1.5,1.5 0 0 1 9.5,21 H4.5 A1.5,1.5 0 0 1 3,19.5 V16.5 A1.5,1.5 0 0 1 4.5,15 Z M14.5,3 H19.5 A1.5,1.5 0 0 1 21,4.5 V7.5 A1.5,1.5 0 0 1 19.5,9 H14.5 A1.5,1.5 0 0 1 13,7.5 V4.5 A1.5,1.5 0 0 1 14.5,3 Z M14.5,11 H19.5 A1.5,1.5 0 0 1 21,12.5 V19.5 A1.5,1.5 0 0 1 19.5,21 H14.5 A1.5,1.5 0 0 1 13,19.5 V12.5 A1.5,1.5 0 0 1 14.5,11 Z</Geometry>
+    <Geometry x:Key="Icon_SidebarLab">M4,3 H20 A2,2 0 0,1 22,5 V19 A2,2 0 0,1 20,21 H4 A2,2 0 0,1 2,19 V5 A2,2 0 0,1 4,3 M9,5 V19 H20 V5 H9 Z</Geometry>
+    <Geometry x:Key="Icon_Guide">M10.8,2.6 Q12,1.8 13.2,2.6 L20.4,7.4 Q21.5,8.2 20.4,9.0 L13.2,13.8 Q12,14.6 10.8,13.8 L3.6,9.0 Q2.5,8.2 3.6,7.4 Z M3.4,12.2 A0.9,0.9 0 0,1 4.6,12.0 L12,16.9 L19.4,12.0 A0.9,0.9 0 1,1 20.4,13.5 L12.7,18.6 Q12,19.1 11.3,18.6 L3.6,13.5 A0.9,0.9 0 0,1 3.4,12.2 Z M3.4,16.2 A0.9,0.9 0 0,1 4.6,16.0 L12,20.9 L19.4,16.0 A0.9,0.9 0 1,1 20.4,17.5 L12.7,22.6 Q12,23.1 11.3,22.6 L3.6,17.5 A0.9,0.9 0 0,1 3.4,16.2 Z</Geometry>
+    <Geometry x:Key="Icon_Icons">M 5.55,2.75 Q 6.5,1.8 7.45,2.75 L 10.25,5.55 Q 11.2,6.5 10.25,7.45 L 7.45,10.25 Q 6.5,11.2 5.55,10.25 L 2.75,7.45 Q 1.8,6.5 2.75,5.55 Z M 6.5,4.15 L 8.85,6.5 L 6.5,8.85 L 4.15,6.5 Z M 16.86,3.29 Q 17.5,2.1 18.14,3.29 L 21.46,9.51 Q 22.1,10.7 20.75,10.7 L 14.25,10.7 Q 12.9,10.7 13.54,9.51 Z M 17.5,5.4 L 19.5,9.15 H 15.5 Z M 6.5,13.2 A 4.3,4.3 0 1,0 6.5,21.8 A 4.3,4.3 0 1,0 6.5,13.2 Z M 6.5,14.8 A 2.7,2.7 0 1,0 6.5,20.2 A 2.7,2.7 0 1,0 6.5,14.8 Z M 15.0,13.4 H 20.0 A 1.6,1.6 0 0,1 21.6,15.0 V 20.0 A 1.6,1.6 0 0,1 20.0,21.6 H 15.0 A 1.6,1.6 0 0,1 13.4,20.0 V 15.0 A 1.6,1.6 0 0,1 15.0,13.4 Z M 15.4,15.0 H 19.6 A 0.4,0.4 0 0,1 20.0,15.4 V 19.6 A 0.4,0.4 0 0,1 19.6,20.0 H 15.4 A 0.4,0.4 0 0,1 15.0,19.6 V 15.4 A 0.4,0.4 0 0,1 15.4,15.0 Z</Geometry>
+    <Geometry x:Key="Icon_Info">M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z</Geometry>
+    <Geometry x:Key="Icon_Copy">M19,21H8V7H19M19,5H8A2,2 0 0,0 6,7V21A2,2 0 0,0 8,23H19A2,2 0 0,0 21,21V7A2,2 0 0,0 19,5M16,1H4A2,2 0 0,0 2,3V17H4V3H16V1Z</Geometry>
+    <Geometry x:Key="Icon_License">M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M10,19L12,17.5L14,19V14.5A2.5,2.5 0 0,0 12,12A2.5,2.5 0 0,0 10,14.5V19Z</Geometry>
+    <Geometry x:Key="Icon_Globe">M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,19.93C7.05,19.44 4,16.08 4,12C4,11.38 4.08,10.79 4.21,10.21L9,15V16A2,2 0 0,0 11,18V19.93M17.9,17.39C17.64,16.58 16.9,16 16,16H15V13A1,1 0 0,0 14,12H8V10H10A1,1 0 0,0 11,9V7H13A2,2 0 0,0 15,5V4.59C17.93,5.78 20,8.65 20,12C20,14.08 19.2,15.97 17.9,17.39Z</Geometry>
+    <Geometry x:Key="Icon_Theme">M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20V4Z</Geometry>
+    <Geometry x:Key="Icon_Sun">M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.86 14.37,18.58L12,22Z</Geometry>
+    <Geometry x:Key="Icon_Moon">M12,3A9,9 0 1,0 21,12C21,11.54 20.96,11.08 20.9,10.64A7,7 0 0,1 11.36,3.1C11.57,3.04 11.78,3 12,3Z</Geometry>
+    <Geometry x:Key="Icon_Bell">M21,19V20H3V19L5,17V11C5,7.9 7.03,5.17 10,4.29C10,4.19 10,4.1 10,4A2,2 0 0,1 12,2A2,2 0 0,1 14,4C14,4.1 14,4.19 14,4.29C16.97,5.17 19,7.9 19,11V17L21,19M14,21A2,2 0 0,1 12,23A2,2 0 0,1 10,21</Geometry>
+    <Geometry x:Key="Icon_Rocket">M13.13,22.19L11.5,18.36C13.07,17.78 14.54,17 15.9,16.09L13.13,22.19M5.64,12.5L1.81,10.87L7.91,8.1C7,9.46 6.22,10.93 5.64,12.5M21.61,2.39C21.61,2.39 16.66,1.69 11,7.36C8.85,9.5 7.45,11.87 6.53,13.73L10.27,17.47C12.13,16.55 14.5,15.15 16.64,13C22.31,7.34 21.61,2.39 21.61,2.39M14.54,9.46C13.76,8.68 13.76,7.41 14.54,6.63C15.32,5.85 16.59,5.85 17.37,6.63C18.15,7.41 18.15,8.68 17.37,9.46C16.59,10.24 15.32,10.24 14.54,9.46M6.24,22L9.88,18.36C9.54,18.27 9.21,18.12 8.91,17.91L4.83,22H6.24M2,22H3.41L8.18,17.24L6.76,15.82L2,20.59V22M2,19.17L6.09,15.09C5.88,14.79 5.73,14.46 5.64,14.12L2,17.76V19.17Z</Geometry>
+    <Geometry x:Key="Icon_AutoStartup">M6.3,7.3 A1,1 0 0,1 7.7,8.7 A6.5,6.5 0 1,0 16.3,8.7 A1,1 0 0,1 17.7,7.3 A8.5,8.5 0 1,1 6.3,7.3 Z M12,2.2 L16.2,7.2 Q16.8,7.9 15.9,8.2 H13.3 V14.5 A1.3,1.3 0 0,1 10.7,14.5 V8.2 H8.1 Q7.2,7.9 7.8,7.2 Z</Geometry>
+    <Geometry x:Key="Icon_Modal">M5,4 H19 A2,2 0 0,1 21,6 V18 A2,2 0 0,1 19,20 H5 A2,2 0 0,1 3,18 V6 A2,2 0 0,1 5,4 Z M19,17 A1,1 0 0,1 18,18 H6 A1,1 0 0,1 5,17 V8 H19 Z M9.4,10.6 H14.6 A1.2,1.2 0 0,1 15.8,11.8 V14.2 A1.2,1.2 0 0,1 14.6,15.4 H9.4 A1.2,1.2 0 0,1 8.2,14.2 V11.8 A1.2,1.2 0 0,1 9.4,10.6 Z</Geometry>
+    <Geometry x:Key="Icon_MsgBox">M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M20,16H5.17L4,17.17V4H20V16M7,9H17V11H7V9M7,12H14V14H7V12M7,6H17V8H7V6Z</Geometry>
+    <Geometry x:Key="Icon_Report">M19,3H14.82C14.4,1.84 13.3,1 12,1C10.7,1 9.6,1.84 9.18,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M12,3A1,1 0 0,1 13,4A1,1 0 0,1 12,5A1,1 0 0,1 11,4A1,1 0 0,1 12,3M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9L10,17Z</Geometry>
+    <Geometry x:Key="Icon_Monitor">M21,16H3V4H21M21,2H3C1.89,2 1,2.89 1,4V16A2,2 0 0,0 3,18H10V20H8V22H16V20H14V18H21A2,2 0 0,0 23,16V4C23,2.89 22.1,2 21,2Z</Geometry>
+    <Geometry x:Key="Icon_Save">M15,9H5V5H15M12,19A3,3 0 0,1 9,16A3,3 0 0,1 12,13A3,3 0 0,1 15,16A3,3 0 0,1 12,19M17,3H5C3.89,3 3,3.9 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V7L17,3Z</Geometry>
+    <Geometry x:Key="Icon_Options">M4.1,5.9 H12.1 A1.1,1.1 0 0,1 13.2,7.0 A1.1,1.1 0 0,1 12.1,8.1 H4.1 A1.1,1.1 0 0,1 3.0,7.0 A1.1,1.1 0 0,1 4.1,5.9 Z M17.6,3.8 A3.2,3.2 0 1,0 17.6,10.2 A3.2,3.2 0 1,0 17.6,3.8 Z M17.6,5.6 A1.4,1.4 0 1,1 17.6,8.4 A1.4,1.4 0 1,1 17.6,5.6 Z M11.9,15.9 H19.9 A1.1,1.1 0 0,1 21.0,17.0 A1.1,1.1 0 0,1 19.9,18.1 H11.9 A1.1,1.1 0 0,1 10.8,17.0 A1.1,1.1 0 0,1 11.9,15.9 Z M6.4,13.8 A3.2,3.2 0 1,0 6.4,20.2 A3.2,3.2 0 1,0 6.4,13.8 Z M6.4,15.6 A1.4,1.4 0 1,1 6.4,18.4 A1.4,1.4 0 1,1 6.4,15.6 Z</Geometry>
+    <Geometry x:Key="Icon_AppMenu">M4.5,3 H19.5 A1.5,1.5 0 0,1 21,4.5 V6 A1.5,1.5 0 0,1 19.5,7.5 H4.5 A1.5,1.5 0 0,1 3,6 V4.5 A1.5,1.5 0 0,1 4.5,3 Z M5,9.5 H15 A2,2 0 0,1 17,11.5 V19 A2,2 0 0,1 15,21 H5 A2,2 0 0,1 3,19 V11.5 A2,2 0 0,1 5,9.5 Z M6.7,12.3 H13.3 A0.9,0.9 0 0,1 14.2,13.2 A0.9,0.9 0 0,1 13.3,14.1 H6.7 A0.9,0.9 0 0,1 5.8,13.2 A0.9,0.9 0 0,1 6.7,12.3 Z M6.7,16.2 H11.3 A0.9,0.9 0 0,1 12.2,17.1 A0.9,0.9 0 0,1 11.3,18.0 H6.7 A0.9,0.9 0 0,1 5.8,17.1 A0.9,0.9 0 0,1 6.7,16.2 Z</Geometry>
+    <Geometry x:Key="Icon_SwapRows">M16,17.01V10H14V17.01H11L15,21L19,17.01H16M9,3L5,6.99H8V14H10V6.99H13L9,3Z</Geometry>
+    <Geometry x:Key="Icon_Prev">M15.41,16.58L10.83,12L15.41,7.41L14,6L8,12L14,18L15.41,16.58Z</Geometry>
+    <Geometry x:Key="Icon_Next">M8.59,16.58L13.17,12L8.59,7.41L10,6L16,12L10,18L8.59,16.58Z</Geometry>
+    <Geometry x:Key="Icon_Check">M21,7L9,19L3.5,13.5L4.91,12.09L9,16.17L19.59,5.59L21,7Z</Geometry>
+    <Geometry x:Key="Icon_TitleReport">M 2,1 H 8 A 1,1 0 0 1 9,2 V 8 A 1,1 0 0 1 8,9 H 2 A 1,1 0 0 1 1,8 V 2 A 1,1 0 0 1 2,1 Z M 1,3.5 H 9 M 3,6 H 7 M 3,7.5 H 5.5</Geometry>
+    <Geometry x:Key="Icon_Pin">M16,12V4H17V2H7V4H8V12L6,14V16H11.2V22H12.8V16H18V14L16,12Z</Geometry>
+    <Geometry x:Key="Icon_HideTray">M5,18 A1.5,1.5 0 0,1 3.5,16.5 V13.5 H5.5 V16 H18.5 V13.5 H20.5 V16.5 A1.5,1.5 0 0,1 19,18 Z M11,4 V11.2 L8.2,8.4 L6.8,9.8 L12,15 L17.2,9.8 L15.8,8.4 L13,11.2 V4 Z</Geometry>
+
+    <!-- Shared Showcase Card & Action Styles -->
+    <Style x:Key="CardBox" TargetType="Border" BasedOn="{StaticResource ModernCardStyle}">
+        <Setter Property="Margin" Value="0,0,0,12"/>
+    </Style>
+
+    <Style x:Key="ShellTileStyle" TargetType="Border">
+        <Setter Property="Background" Value="{DynamicResource WindowBackground}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="8"/>
+        <Setter Property="Padding" Value="11,9"/>
+        <Setter Property="MinHeight" Value="74"/>
+    </Style>
+
+    <Style x:Key="ActionTileBtn" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource WindowBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="11,9"/>
+        <Setter Property="MinHeight" Value="74"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource ModernFocusVisualStyle}"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="VerticalContentAlignment" Value="Stretch"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                <Path x:Name="tileIcon"
+                                      Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Fill="{DynamicResource AccentBrush}"
+                                      FlowDirection="LeftToRight"
+                                      Stretch="Uniform"
+                                      Width="15" Height="15"
+                                      Margin="0,0,7,0"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="{TemplateBinding Content}"
+                                           FontSize="12.5"
+                                           FontWeight="SemiBold"
+                                           Foreground="{TemplateBinding Foreground}"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Border Grid.Row="1"
+                                    x:Name="subBadge"
+                                    Background="{DynamicResource CardBackground}"
+                                    BorderBrush="{DynamicResource BorderColor}"
+                                    BorderThickness="1"
+                                    CornerRadius="5"
+                                    Padding="8,4"
+                                    VerticalAlignment="Bottom"
+                                    HorizontalAlignment="Stretch">
+                                <TextBlock Text="{TemplateBinding Uid}"
+                                           FontSize="11"
+                                           Foreground="{DynamicResource TextSecondary}"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="PrimaryTileBtn" TargetType="Button" BasedOn="{StaticResource ActionTileBtn}">
+        <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="Foreground" Value="White"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="8"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                <Path Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                      Fill="White"
+                                      FlowDirection="LeftToRight"
+                                      Stretch="Uniform"
+                                      Width="15" Height="15"
+                                      Margin="0,0,7,0"
+                                      VerticalAlignment="Center"/>
+                                <TextBlock Text="{TemplateBinding Content}"
+                                           FontSize="12.5"
+                                           FontWeight="SemiBold"
+                                           Foreground="White"
+                                           VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Border Grid.Row="1"
+                                    Background="#26FFFFFF"
+                                    CornerRadius="5"
+                                    Padding="8,4"
+                                    VerticalAlignment="Bottom"
+                                    HorizontalAlignment="Stretch">
+                                <TextBlock Text="{TemplateBinding Uid}"
+                                           FontSize="11"
+                                           Foreground="White"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"/>
+                            </Border>
+                        </Grid>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Opacity" Value="0.92"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Opacity" Value="0.82"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SocialCircleBtnStyle" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource WindowBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Width" Value="38"/>
+        <Setter Property="Height" Value="38"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource ModernFocusVisualStyle}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="19"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="InfoLinkRowBtnStyle" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource WindowBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource AccentBrush}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="12,9"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource ModernFocusVisualStyle}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="7"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <DockPanel LastChildFill="True">
+                            <TextBlock DockPanel.Dock="Left"
+                                       Text="{TemplateBinding Uid}"
+                                       FontSize="12"
+                                       Foreground="{DynamicResource TextSecondary}"
+                                       VerticalAlignment="Center"/>
+                            <TextBlock Text="{TemplateBinding Content}"
+                                       FontSize="12"
+                                       FontWeight="SemiBold"
+                                       Foreground="{TemplateBinding Foreground}"
+                                       FlowDirection="LeftToRight"
+                                       HorizontalAlignment="Right"
+                                       VerticalAlignment="Center"
+                                       TextTrimming="CharacterEllipsis"/>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="IconFilterChipStyle" TargetType="RadioButton">
+        <Setter Property="Background" Value="{DynamicResource WindowBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="12,5"/>
+        <Setter Property="Margin" Value="0,0,6,6"/>
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="GroupName" Value="IconCatFilter"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource ModernFocusVisualStyle}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="RadioButton">
+                    <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="14"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource AccentBrush}"/>
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            <Setter Property="Foreground" Value="White"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="IconCopyBtnStyle" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource CardBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="6,4"/>
+        <Setter Property="FontSize" Value="11"/>
+        <Setter Property="FontWeight" Value="Medium"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource ModernFocusVisualStyle}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="6"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path x:Name="ico"
+                                  Data="{Binding Tag, RelativeSource={RelativeSource TemplatedParent}}"
+                                  Fill="{DynamicResource AccentBrush}"
+                                  FlowDirection="LeftToRight"
+                                  Stretch="Uniform"
+                                  Width="11" Height="11"
+                                  Margin="0,0,5,0"
+                                  VerticalAlignment="Center"/>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="IconActionChipBtnStyle" TargetType="Button">
+        <Setter Property="Background" Value="{DynamicResource WindowBackground}"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+        <Setter Property="BorderBrush" Value="{DynamicResource BorderColor}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="11,5"/>
+        <Setter Property="FontSize" Value="11.5"/>
+        <Setter Property="FontWeight" Value="SemiBold"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource ModernFocusVisualStyle}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            BorderBrush="{TemplateBinding BorderBrush}"
+                            BorderThickness="{TemplateBinding BorderThickness}"
+                            CornerRadius="14"
+                            Padding="{TemplateBinding Padding}"
+                            SnapsToDevicePixels="True">
+                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" VerticalAlignment="Center">
+                            <Path x:Name="ChevronPair"
+                                  Data="M 1,6 L 5,2 L 9,6 M 1,10 L 5,6 L 9,10"
+                                  Stroke="{TemplateBinding Foreground}"
+                                  StrokeThickness="1.5"
+                                  StrokeStartLineCap="Round"
+                                  StrokeEndLineCap="Round"
+                                  Stretch="Uniform"
+                                  Width="9" Height="9"
+                                  Margin="0,0,6,0"
+                                  VerticalAlignment="Center"
+                                  RenderTransformOrigin="0.5,0.5">
+                                <Path.RenderTransform>
+                                    <RotateTransform Angle="0"/>
+                                </Path.RenderTransform>
+                            </Path>
+                            <ContentPresenter VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="Tag" Value="Expand">
+                            <Setter TargetName="ChevronPair" Property="RenderTransform">
+                                <Setter.Value>
+                                    <RotateTransform Angle="180"/>
+                                </Setter.Value>
+                            </Setter>
+                        </Trigger>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                            <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="IconGroupHeaderToggleStyle" TargetType="ToggleButton">
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Padding" Value="0"/>
+        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="FocusVisualStyle" Value="{DynamicResource ModernFocusVisualStyle}"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="ToggleButton">
+                    <Border x:Name="HeaderHover"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="12"
+                            SnapsToDevicePixels="True">
+                        <DockPanel>
+                            <Border DockPanel.Dock="Left"
+                                    Background="{DynamicResource WindowBackground}"
+                                    CornerRadius="5"
+                                    Padding="10,4"
+                                    VerticalAlignment="Center">
+                                <TextBlock Text="{Binding GroupTitle}"
+                                           FontSize="12"
+                                           FontWeight="SemiBold"
+                                           Foreground="{DynamicResource TextPrimary}"/>
+                            </Border>
+
+                            <Border x:Name="CountBadge"
+                                    DockPanel.Dock="Right"
+                                    Background="{DynamicResource WindowBackground}"
+                                    BorderBrush="{DynamicResource BorderColor}"
+                                    BorderThickness="1"
+                                    CornerRadius="12"
+                                    MinHeight="24"
+                                    Padding="9,3"
+                                    VerticalAlignment="Center"
+                                    HorizontalAlignment="Right">
+                                <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock Text="{Binding CountText}"
+                                               FontSize="11"
+                                               FontWeight="Medium"
+                                               Foreground="{DynamicResource TextSecondary}"
+                                               VerticalAlignment="Center"/>
+                                    <Path x:Name="GroupChevron"
+                                          Data="M 1,2.5 L 5,6.5 L 9,2.5"
+                                          Stroke="{DynamicResource TextSecondary}"
+                                          StrokeThickness="1.5"
+                                          StrokeStartLineCap="Round"
+                                          StrokeEndLineCap="Round"
+                                          Stretch="Uniform"
+                                          Width="9" Height="6"
+                                          Margin="6,1,0,0"
+                                          VerticalAlignment="Center"
+                                          RenderTransformOrigin="0.5,0.5">
+                                        <Path.RenderTransform>
+                                            <RotateTransform Angle="0"/>
+                                        </Path.RenderTransform>
+                                    </Path>
+                                </StackPanel>
+                            </Border>
+                        </DockPanel>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="HeaderHover" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                            <Setter TargetName="CountBadge" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                            <Setter TargetName="GroupChevron" Property="Stroke" Value="{DynamicResource AccentBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsChecked" Value="False">
+                            <Trigger.EnterActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="GroupChevron"
+                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                         To="180" Duration="0:0:0.14">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.EnterActions>
+                            <Trigger.ExitActions>
+                                <BeginStoryboard>
+                                    <Storyboard>
+                                        <DoubleAnimation Storyboard.TargetName="GroupChevron"
+                                                         Storyboard.TargetProperty="(UIElement.RenderTransform).(RotateTransform.Angle)"
+                                                         To="0" Duration="0:0:0.14">
+                                            <DoubleAnimation.EasingFunction>
+                                                <CubicEase EasingMode="EaseOut"/>
+                                            </DoubleAnimation.EasingFunction>
+                                        </DoubleAnimation>
+                                    </Storyboard>
+                                </BeginStoryboard>
+                            </Trigger.ExitActions>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

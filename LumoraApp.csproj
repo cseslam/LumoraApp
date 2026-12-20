@@ -1,0 +1,28 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <AssemblyName>LumoraApp</AssemblyName>
+    <AssemblyTitle>Lumora App</AssemblyTitle>
+    <Product>LumoraWpf</Product>
+    <Company>Lumora</Company>
+    <Authors>Eslam Abdelaziz Elsayed Abdallah</Authors>
+    <Version>1.0.0</Version>
+    <Copyright>Copyright © 2026 Eslam Abdelaziz Elsayed Abdallah (Lumora)</Copyright>
+    <Description>Open-source modern WPF UI library and shell template with native Dark/Light themes and RTL/LTR localization.</Description>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageProjectUrl>https://lumora.scoped.workers.dev</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/cseslam</RepositoryUrl>
+
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <ApplicationIcon>app.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Content Include="app.ico" />
+  </ItemGroup>
+
+</Project>

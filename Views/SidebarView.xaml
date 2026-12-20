@@ -1,0 +1,112 @@
+<UserControl x:Class="LumoraApp.Views.SidebarView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lumora="clr-namespace:Lumora.Wpf">
+    <StackPanel>
+        <Border Style="{StaticResource CardBox}">
+            <StackPanel>
+                <Border Background="{DynamicResource WindowBackground}" CornerRadius="5" Padding="10,4" HorizontalAlignment="Left" Margin="0,0,0,14">
+                    <TextBlock Text="{DynamicResource app_LabSidebarTitle}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                </Border>
+
+                <!-- Option 1: Expand & Collapse Sidebar -->
+                <Border Background="{DynamicResource WindowBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,0,10">
+                    <DockPanel>
+                        <ToggleButton x:Name="tglSidebarExpand" DockPanel.Dock="Right" Style="{StaticResource ModernToggleSwitchStyle}" VerticalAlignment="Center" Checked="tglSidebarExpand_Changed" Unchecked="tglSidebarExpand_Changed"/>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource app_LabExpandTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{DynamicResource app_LabExpandDesc}" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Option 2: ToolTip Mode (WithArrow vs WithoutArrow) -->
+                <Border Background="{DynamicResource WindowBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="14,12" Margin="0,0,0,10">
+                    <DockPanel>
+                        <lumora:SegmentedSwitch x:Name="segSidebarTip" DockPanel.Dock="Right" Width="210" SelectedIndex="0" SelectionChanged="segSidebarTip_SelectionChanged" VerticalAlignment="Center">
+                            <ListBoxItem Content="{DynamicResource app_LabTipArrow}"/>
+                            <ListBoxItem Content="{DynamicResource app_LabTipPlain}"/>
+                        </lumora:SegmentedSwitch>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource app_LabToolTipTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{DynamicResource app_LabToolTipDesc}" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+
+                <!-- Option 3: Active Selection Mode (HighlightWithBar vs HighlightOnly) -->
+                <Border Background="{DynamicResource WindowBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="14,12">
+                    <DockPanel>
+                        <lumora:SegmentedSwitch x:Name="segSidebarSel" DockPanel.Dock="Right" Width="210" SelectedIndex="0" SelectionChanged="segSidebarSel_SelectionChanged" VerticalAlignment="Center">
+                            <ListBoxItem Content="{DynamicResource app_LabSelBar}"/>
+                            <ListBoxItem Content="{DynamicResource app_LabSelFill}"/>
+                        </lumora:SegmentedSwitch>
+                        <StackPanel VerticalAlignment="Center" Margin="0,0,16,0">
+                            <TextBlock Text="{DynamicResource app_LabSelTitle}" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            <TextBlock Text="{DynamicResource app_LabSelDesc}" FontSize="11.5" Foreground="{DynamicResource TextSecondary}" Margin="0,2,0,0"/>
+                        </StackPanel>
+                    </DockPanel>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- Card 2: 3-Way Segmented Switch & Live Density Preview -->
+        <Border Style="{StaticResource CardBox}">
+            <StackPanel>
+                <DockPanel Margin="0,0,0,12">
+                    <Border DockPanel.Dock="Left" Background="{DynamicResource WindowBackground}" CornerRadius="5" Padding="10,4" VerticalAlignment="Center">
+                        <TextBlock Text="{DynamicResource app_LabMotionTitle}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                    </Border>
+                    <Border DockPanel.Dock="Right" Background="{DynamicResource WindowBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="8,3" VerticalAlignment="Center" HorizontalAlignment="Right">
+                        <TextBlock x:Name="txtDensityMetrics" Text="Auto • Padding 12×10 • Gap 10" FontSize="11" FontWeight="Medium" Foreground="{DynamicResource AccentBrush}"/>
+                    </Border>
+                </DockPanel>
+                <DockPanel Margin="0,0,0,14">
+                    <lumora:SegmentedSwitch x:Name="segDemoThree" DockPanel.Dock="Right" Width="260" SelectedIndex="0" SelectionChanged="segDemoThree_SelectionChanged" VerticalAlignment="Center">
+                        <ListBoxItem Content="{DynamicResource app_LabModeAuto}"/>
+                        <ListBoxItem Content="{DynamicResource app_LabModeCompact}"/>
+                        <ListBoxItem Content="{DynamicResource app_LabModeWide}"/>
+                    </lumora:SegmentedSwitch>
+                    <TextBlock Text="{DynamicResource app_LabSegDesc}" FontSize="12" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center" Margin="0,0,16,0" TextWrapping="Wrap"/>
+                </DockPanel>
+
+                <!-- Live density & spacing preview across Auto / Compact / Wide modes -->
+                <Border x:Name="DensityPreviewBox"
+                        Background="{DynamicResource WindowBackground}"
+                        BorderBrush="{DynamicResource BorderColor}"
+                        BorderThickness="1"
+                        CornerRadius="8"
+                        Padding="12,10">
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition x:Name="colDensityGap1" Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition x:Name="colDensityGap2" Width="10"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <Border x:Name="DensityTile1" Grid.Column="0" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                            <StackPanel>
+                                <TextBlock x:Name="txtDensityTitle1" Text="{DynamicResource app_LabDemoCard1}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock Text="{DynamicResource app_LabDemoSub}" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="DensityTile2" Grid.Column="2" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                            <StackPanel>
+                                <TextBlock x:Name="txtDensityTitle2" Text="{DynamicResource app_LabDemoCard2}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock Text="{DynamicResource app_LabDemoSub}" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                        <Border x:Name="DensityTile3" Grid.Column="4" Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="8" Padding="12,10">
+                            <StackPanel>
+                                <TextBlock x:Name="txtDensityTitle3" Text="{DynamicResource app_LabDemoCard3}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                                <TextBlock Text="{DynamicResource app_LabDemoSub}" FontSize="10.5" Foreground="{DynamicResource TextSecondary}" Margin="0,3,0,0"/>
+                            </StackPanel>
+                        </Border>
+                    </Grid>
+                </Border>
+            </StackPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

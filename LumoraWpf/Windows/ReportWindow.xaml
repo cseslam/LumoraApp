@@ -1,0 +1,166 @@
+<Window x:Class="Lumora.Wpf.Windows.ReportWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Report" Width="550" SizeToContent="Height" MinHeight="220" MaxHeight="540"
+        WindowStyle="None" AllowsTransparency="True" Background="Transparent" Style="{x:Null}"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False" ResizeMode="NoResize"
+        Topmost="True" FlowDirection="{DynamicResource AppFlowDirection}"
+        PreviewKeyDown="Window_PreviewKeyDown">
+
+    <Border Background="{DynamicResource WindowBackground}" CornerRadius="12" Margin="14">
+        <Border.Effect>
+            <DropShadowEffect Color="Black" BlurRadius="22" Opacity="0.4" ShadowDepth="5" />
+        </Border.Effect>
+        <Border BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+
+                <!-- Title Bar -->
+                <Border Grid.Row="0" Height="44" Background="{DynamicResource SidebarBackground}" CornerRadius="11,11,0,0" Padding="18,0" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                    <Grid>
+                        <TextBlock x:Name="TxtTitle" Text="{DynamicResource str_ReportTitle}" FontWeight="SemiBold" FontSize="14" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                        <Button HorizontalAlignment="Right" VerticalAlignment="Center" Width="24" Height="24" Background="Transparent" BorderThickness="0" Click="BtnClose_Click" Cursor="Hand" Padding="5">
+                            <Path Data="M 1,1 L 9,9 M 1,9 L 9,1" Stroke="{DynamicResource TextSecondary}" StrokeThickness="1.5" Stretch="Uniform"/>
+                        </Button>
+                    </Grid>
+                </Border>
+                <Border Grid.Row="0" VerticalAlignment="Bottom" Height="1" Background="{DynamicResource BorderColor}"/>
+
+                <!-- Summary & Operations Tags -->
+                <Border Grid.Row="1" Padding="18,14,18,0">
+                    <StackPanel>
+                        <StackPanel x:Name="SummaryPanel" Orientation="Horizontal" Margin="0,0,0,8">
+                            <!-- Success Count -->
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="M 1,5.5 L 4,8.5 L 9.5,2" Stroke="#107C41" StrokeThickness="1.8" StrokeStartLineCap="Round" StrokeEndLineCap="Round" StrokeLineJoin="Round" Width="11" Height="11" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,5,0" FlowDirection="LeftToRight"/>
+                                <TextBlock x:Name="TxtSuccessSummary" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="  |  " FontSize="13" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                            <!-- Failed Count -->
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Path Data="M 1.5,1.5 L 8.5,8.5 M 8.5,1.5 L 1.5,8.5" Stroke="#D83B01" StrokeThickness="1.8" StrokeStartLineCap="Round" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <TextBlock x:Name="TxtFailSummary" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <!-- Skipped Count -->
+                            <StackPanel x:Name="SkipSummaryGroup" Orientation="Horizontal" VerticalAlignment="Center" Visibility="Collapsed">
+                                <TextBlock Text="  |  " FontSize="13" Foreground="{DynamicResource TextSecondary}" VerticalAlignment="Center"/>
+                                <Path Data="M 1,5 L 9,5" Stroke="#FFB900" StrokeThickness="2" StrokeStartLineCap="Round" Width="10" Height="10" Stretch="Uniform" VerticalAlignment="Center" Margin="0,0,5,0"/>
+                                <TextBlock x:Name="TxtSkipSummary" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </StackPanel>
+                        <ItemsControl x:Name="IcOperations">
+                            <ItemsControl.ItemsPanel>
+                                <ItemsPanelTemplate>
+                                    <WrapPanel Orientation="Horizontal" />
+                                </ItemsPanelTemplate>
+                            </ItemsControl.ItemsPanel>
+                        </ItemsControl>
+                    </StackPanel>
+                </Border>
+
+                <!-- List View of Items -->
+                <Border Grid.Row="2" Margin="18,8,18,10" MaxHeight="270" Background="{DynamicResource CardBackground}" CornerRadius="8" Padding="4" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1">
+                    <ListView x:Name="LvReport" Background="Transparent" BorderThickness="0" ScrollViewer.HorizontalScrollBarVisibility="Disabled" Padding="0">
+                        <ListView.ItemContainerStyle>
+                            <Style TargetType="ListViewItem">
+                                <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                                <Setter Property="Template">
+                                    <Setter.Value>
+                                        <ControlTemplate TargetType="ListViewItem">
+                                            <Border x:Name="Bd" CornerRadius="5" Background="{TemplateBinding Background}" BorderThickness="0" Padding="8,4">
+                                                <ContentPresenter/>
+                                            </Border>
+                                            <ControlTemplate.Triggers>
+                                                <Trigger Property="IsMouseOver" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#1A5865F2"/>
+                                                </Trigger>
+                                                <Trigger Property="IsSelected" Value="True">
+                                                    <Setter TargetName="Bd" Property="Background" Value="#335865F2"/>
+                                                </Trigger>
+                                            </ControlTemplate.Triggers>
+                                        </ControlTemplate>
+                                    </Setter.Value>
+                                </Setter>
+                            </Style>
+                        </ListView.ItemContainerStyle>
+                        <ListView.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="0,2">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+
+                                    <!-- Status Icon -->
+                                    <Path Grid.Column="0" Data="{Binding IconData}" Fill="{Binding IconColor}" Stretch="Uniform" Width="14" Height="14" VerticalAlignment="Center" Margin="0,0,10,0" FlowDirection="LeftToRight"/>
+
+                                    <!-- Details -->
+                                    <StackPanel Grid.Column="1" VerticalAlignment="Center" Margin="0,2">
+                                        <TextBlock Text="{Binding FileName}" Foreground="{DynamicResource TextPrimary}" FontSize="12.5" TextTrimming="CharacterEllipsis" ToolTip="{Binding FileName}"/>
+                                        <TextBlock Text="{Binding DisplayMessage}" Foreground="{Binding MessageColor}" FontSize="11" TextTrimming="CharacterEllipsis" ToolTip="{Binding DisplayMessage}">
+                                            <TextBlock.Style>
+                                                <Style TargetType="TextBlock">
+                                                    <Setter Property="Visibility" Value="Visible"/>
+                                                    <Style.Triggers>
+                                                        <DataTrigger Binding="{Binding DisplayMessage}" Value="{x:Null}">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                        <DataTrigger Binding="{Binding DisplayMessage}" Value="">
+                                                            <Setter Property="Visibility" Value="Collapsed"/>
+                                                        </DataTrigger>
+                                                    </Style.Triggers>
+                                                </Style>
+                                            </TextBlock.Style>
+                                        </TextBlock>
+                                    </StackPanel>
+                                </Grid>
+                            </DataTemplate>
+                        </ListView.ItemTemplate>
+                    </ListView>
+                </Border>
+
+                <!-- Footer -->
+                <Border Grid.Row="3" Height="46" Background="{DynamicResource SidebarBackground}" CornerRadius="0,0,11,11" Padding="18,0">
+                    <Grid>
+                        <Button x:Name="BtnOpenFolder" HorizontalAlignment="Left" VerticalAlignment="Center" Background="Transparent" BorderThickness="0" Foreground="{DynamicResource AccentBrush}" FontWeight="SemiBold" Cursor="Hand" Click="BtnOpenFolder_Click" Padding="4">
+                            <StackPanel Orientation="Horizontal">
+                                <Path Data="M10,4H4C2.89,4 2,4.89 2,6V18A2,2 0 0,0 4,20H20A2,2 0 0,0 22,18V8C22,6.89 21.1,6 20,6H12L10,4Z" Fill="{DynamicResource AccentBrush}" Stretch="Uniform" Width="15" Height="15" Margin="0,0,6,0"/>
+                                <TextBlock x:Name="TxtOpenFolder" Text="{DynamicResource str_ReportOpenFolder}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Button>
+                        <Button HorizontalAlignment="Right" VerticalAlignment="Center" Width="76" Height="28" Content="{DynamicResource str_MsgOK}" Cursor="Hand" Click="BtnClose_Click" IsDefault="True" IsCancel="True">
+                            <Button.Style>
+                                <Style TargetType="Button">
+                                    <Setter Property="Background" Value="{DynamicResource AccentBrush}"/>
+                                    <Setter Property="Foreground" Value="White"/>
+                                    <Setter Property="BorderThickness" Value="0"/>
+                                    <Setter Property="FontWeight" Value="SemiBold"/>
+                                    <Setter Property="Template">
+                                        <Setter.Value>
+                                            <ControlTemplate TargetType="Button">
+                                                <Border x:Name="border" Background="{TemplateBinding Background}" CornerRadius="6" BorderThickness="{TemplateBinding BorderThickness}">
+                                                    <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/>
+                                                </Border>
+                                                <ControlTemplate.Triggers>
+                                                    <Trigger Property="IsMouseOver" Value="True">
+                                                        <Setter TargetName="border" Property="Opacity" Value="0.9"/>
+                                                    </Trigger>
+                                                </ControlTemplate.Triggers>
+                                            </ControlTemplate>
+                                        </Setter.Value>
+                                    </Setter>
+                                </Style>
+                            </Button.Style>
+                        </Button>
+                    </Grid>
+                </Border>
+                <Border Grid.Row="3" VerticalAlignment="Top" Height="1" Background="{DynamicResource BorderColor}"/>
+            </Grid>
+        </Border>
+    </Border>
+</Window>

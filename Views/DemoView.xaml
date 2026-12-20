@@ -1,0 +1,318 @@
+<UserControl x:Class="LumoraApp.Views.DemoView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:lumora="clr-namespace:Lumora.Wpf">
+    <StackPanel>
+        <!-- Card 1: Animated State & Shell Controls -->
+        <Border Style="{StaticResource CardBox}">
+            <StackPanel>
+                <Border Background="{DynamicResource WindowBackground}" CornerRadius="5" Padding="10,4" HorizontalAlignment="Left" Margin="0,0,0,12">
+                    <TextBlock Text="{DynamicResource app_TagShell}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                </Border>
+
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="8"/>
+                        <RowDefinition Height="Auto"/>
+                    </Grid.RowDefinitions>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="1.4*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="1.5*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="1.1*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Row 1, Col 1: Language Switch -->
+                    <Border Grid.Row="0" Grid.Column="0" Style="{StaticResource ShellTileStyle}" ToolTip="{DynamicResource app_TipLang}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                <Path Data="{StaticResource Icon_Globe}" Fill="{DynamicResource AccentBrush}" Stretch="Uniform" Width="15" Height="15" Margin="0,0,7,0"/>
+                                <TextBlock Text="{DynamicResource app_LblLang}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <lumora:SegmentedSwitch x:Name="segLang" Grid.Row="1" Height="30" FontSize="11.5" SelectionChanged="segLang_SelectionChanged">
+                                <ListBoxItem Content="{DynamicResource app_LblSystem}"/>
+                                <ListBoxItem Content="العربية"/>
+                                <ListBoxItem Content="English"/>
+                            </lumora:SegmentedSwitch>
+                        </Grid>
+                    </Border>
+
+                    <!-- Row 1, Col 2: Theme Switch -->
+                    <Border Grid.Row="0" Grid.Column="2" Style="{StaticResource ShellTileStyle}" ToolTip="{DynamicResource app_TipTheme}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                <Path Data="{StaticResource Icon_Theme}" Fill="{DynamicResource AccentBrush}" Stretch="Uniform" Width="15" Height="15" Margin="0,0,7,0"/>
+                                <TextBlock Text="{DynamicResource app_LblTheme}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <lumora:SegmentedSwitch x:Name="segTheme" Grid.Row="1" Height="30" FontSize="11.5" SelectionChanged="segTheme_SelectionChanged">
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="{StaticResource Icon_Monitor}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Stretch="Uniform" Width="12" Height="12" Margin="0,0,4,0"/>
+                                        <TextBlock Text="{DynamicResource app_LblSystem}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="{StaticResource Icon_Sun}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Stretch="Uniform" Width="12" Height="12" Margin="0,0,4,0"/>
+                                        <TextBlock Text="{DynamicResource app_LblLight}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </ListBoxItem>
+                                <ListBoxItem>
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Path Data="{StaticResource Icon_Moon}" Fill="{Binding Foreground, RelativeSource={RelativeSource AncestorType=ListBoxItem}}" Stretch="Uniform" Width="11" Height="11" Margin="0,0,4,0"/>
+                                        <TextBlock Text="{DynamicResource app_LblDark}" VerticalAlignment="Center"/>
+                                    </StackPanel>
+                                </ListBoxItem>
+                            </lumora:SegmentedSwitch>
+                        </Grid>
+                    </Border>
+
+                    <!-- Row 1, Col 3: TitleBar Caption Buttons Style (Classic vs Rounded) -->
+                    <Border Grid.Row="0" Grid.Column="4" Style="{StaticResource ShellTileStyle}" ToolTip="{DynamicResource app_TipCaptionStyle}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                <Path Data="{StaticResource Icon_Modal}" Fill="{DynamicResource AccentBrush}" Stretch="Uniform" Width="15" Height="15" Margin="0,0,7,0"/>
+                                <TextBlock Text="{DynamicResource app_LblCaptionStyle}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <lumora:SegmentedSwitch x:Name="segCaptionStyle" Grid.Row="1" Height="30" FontSize="11.5" SelectionChanged="segCaptionStyle_SelectionChanged">
+                                <ListBoxItem Content="{DynamicResource app_LblClassic}"/>
+                                <ListBoxItem Content="{DynamicResource app_LblRounded}"/>
+                            </lumora:SegmentedSwitch>
+                        </Grid>
+                    </Border>
+
+                    <!-- Row 2, Col 1: TitleBar App Menu Mode (None / Icon+Arrow / DotsBeforeIcon) -->
+                    <Border Grid.Row="2" Grid.Column="0" Style="{StaticResource ShellTileStyle}" ToolTip="{DynamicResource app_TipAppMenu}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                <Path Data="{StaticResource Icon_AppMenu}" Fill="{DynamicResource AccentBrush}" Stretch="Uniform" Width="14" Height="14" Margin="0,0,7,0"/>
+                                <TextBlock Text="{DynamicResource app_LblAppMenu}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <lumora:SegmentedSwitch x:Name="segAppMenu" Grid.Row="1" Height="30" FontSize="11.5" SelectionChanged="segAppMenu_SelectionChanged">
+                                <ListBoxItem Content="{DynamicResource app_LblNone}"/>
+                                <ListBoxItem Content="{DynamicResource app_LblIconArrow}"/>
+                                <ListBoxItem Content="{DynamicResource app_LblDots}"/>
+                            </lumora:SegmentedSwitch>
+                        </Grid>
+                    </Border>
+
+                    <!-- Row 2, Col 2: System Tray Icon Toggle -->
+                    <Border Grid.Row="2" Grid.Column="2" Style="{StaticResource ShellTileStyle}" ToolTip="{DynamicResource app_TipTray}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                <Path Data="{StaticResource Icon_Bell}" Fill="{DynamicResource AccentBrush}" Stretch="Uniform" Width="14" Height="14" Margin="0,0,7,0"/>
+                                <TextBlock Text="{DynamicResource app_LblTray}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <DockPanel Grid.Row="1" VerticalAlignment="Center">
+                                <ToggleButton x:Name="tglTray" DockPanel.Dock="Right" Style="{StaticResource ModernToggleSwitchStyle}" Checked="tglTray_Changed" Unchecked="tglTray_Changed"/>
+                                <Border Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="5" Padding="8,4" Margin="0,0,8,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="txtTrayState" Text="{DynamicResource app_StateVisible}" FontSize="11.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center"/>
+                                </Border>
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+
+                    <!-- Row 2, Col 3: Windows Auto-Startup Toggle -->
+                    <Border Grid.Row="2" Grid.Column="4" Style="{StaticResource ShellTileStyle}" ToolTip="{DynamicResource app_TipStartup}">
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <StackPanel Grid.Row="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,0,8">
+                                <Path Data="{StaticResource Icon_AutoStartup}" Fill="{DynamicResource AccentBrush}" Stretch="Uniform" Width="15" Height="15" Margin="0,0,7,0"/>
+                                <TextBlock Text="{DynamicResource app_LblStartup}" FontSize="12.5" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                            </StackPanel>
+                            <DockPanel Grid.Row="1" VerticalAlignment="Center">
+                                <ToggleButton x:Name="tglStartup" DockPanel.Dock="Right" Style="{StaticResource ModernToggleSwitchStyle}" Checked="tglStartup_Changed" Unchecked="tglStartup_Changed"/>
+                                <Border Background="{DynamicResource CardBackground}" BorderBrush="{DynamicResource BorderColor}" BorderThickness="1" CornerRadius="5" Padding="8,4" Margin="0,0,8,0" VerticalAlignment="Center">
+                                    <TextBlock x:Name="txtStartupState" Text="{DynamicResource app_StateDisabled}" FontSize="11.5" FontWeight="Medium" Foreground="{DynamicResource TextSecondary}" HorizontalAlignment="Center"/>
+                                </Border>
+                            </DockPanel>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Card 2: Dialogs & Standalone Windows -->
+        <Border Style="{StaticResource CardBox}">
+            <StackPanel>
+                <Border Background="{DynamicResource WindowBackground}" CornerRadius="5" Padding="10,4" HorizontalAlignment="Left" Margin="0,0,0,12">
+                    <TextBlock Text="{DynamicResource app_TagModals}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                </Border>
+
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="8"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <Button x:Name="btnOpenModal" Grid.Column="0"
+                            Content="{DynamicResource app_BtnModal}"
+                            Uid="{DynamicResource app_SubModal}"
+                            Tag="{StaticResource Icon_Modal}"
+                            Style="{StaticResource PrimaryTileBtn}"
+                            Click="btnOpenModal_Click"
+                            ToolTip="{DynamicResource app_TipModal}"/>
+                    <Button x:Name="btnLumoraMsg" Grid.Column="2"
+                            Content="{DynamicResource app_BtnMsgBox}"
+                            Uid="{DynamicResource app_SubMsgBox}"
+                            Tag="{StaticResource Icon_MsgBox}"
+                            Style="{StaticResource ActionTileBtn}"
+                            Click="btnLumoraMsg_Click"
+                            ToolTip="{DynamicResource app_TipMsgBox}"/>
+                    <Button x:Name="btnReportWindow" Grid.Column="4"
+                            Content="{DynamicResource app_BtnReport}"
+                            Uid="{DynamicResource app_SubReport}"
+                            Tag="{StaticResource Icon_Report}"
+                            Style="{StaticResource ActionTileBtn}"
+                            Click="btnReportWindow_Click"
+                            ToolTip="{DynamicResource app_TipReport}"/>
+                    <Button x:Name="btnSystemMsg" Grid.Column="6"
+                            Content="{DynamicResource app_BtnSysMsg}"
+                            Uid="{DynamicResource app_SubSysMsg}"
+                            Tag="{StaticResource Icon_Monitor}"
+                            Style="{StaticResource ActionTileBtn}"
+                            Click="btnSystemMsg_Click"
+                            ToolTip="{DynamicResource app_TipSysMsg}"/>
+                </Grid>
+            </StackPanel>
+        </Border>
+
+        <!-- Card 3: Inputs, Menus, DataGrid & ListView -->
+        <Border Style="{StaticResource CardBox}">
+            <StackPanel>
+                <Border Background="{DynamicResource WindowBackground}" CornerRadius="5" Padding="10,4" HorizontalAlignment="Left" Margin="0,0,0,12">
+                    <TextBlock Text="{DynamicResource app_TagControls}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                </Border>
+
+                <Grid Margin="0,0,0,10">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="12"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBox x:Name="txtDemoStandard" Grid.Column="0" Text="{DynamicResource app_TxtDemo}" Padding="10,7" FontSize="12.5" ToolTip="{DynamicResource app_TipTxtDemo}"/>
+                    <TextBox Grid.Column="2" Style="{StaticResource RtlAwareKeyTextBox}" Text="KEY-8821-X99B-LUMORA" Padding="10,7" FontSize="12.5" ToolTip="{DynamicResource app_TipTxtKey}"/>
+                </Grid>
+
+                <DockPanel LastChildFill="False" Margin="0,0,0,12">
+                    <CheckBox DockPanel.Dock="Left" Content="{DynamicResource app_ChkAutoSync}" IsChecked="True" VerticalAlignment="Center"/>
+
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+                        <Button Content="{DynamicResource app_BtnSave}"
+                                Tag="{StaticResource Icon_Save}"
+                                Style="{StaticResource PrimaryButtonStyle}"
+                                Padding="14,5" Margin="0,0,8,0"
+                                Click="btnNormalAction_Click"
+                                ToolTip="{DynamicResource app_TipSave}"/>
+                        <Button Content="{DynamicResource app_BtnOptions}"
+                                Tag="{StaticResource Icon_Options}"
+                                Style="{StaticResource ModernDropdownButtonStyle}"
+                                Padding="12,5" Margin="0,0,8,0"
+                                ToolTip="{DynamicResource app_TipOptions}">
+                            <Button.ContextMenu>
+                                <ContextMenu Style="{StaticResource TitleMenuStyle}" MinWidth="140">
+                                    <MenuItem Header="{DynamicResource app_MenuRefresh}" Style="{StaticResource TitleItemStyle}" Click="DropdownItem_Click">
+                                        <MenuItem.Icon>
+                                            <Path Data="M12,18A6,6 0 0,1 6,12C6,11 6.25,10.03 6.7,9.2L5.24,7.74C4.46,8.97 4,10.43 4,12A8,8 0 0,0 12,20V23L16,19L12,15M12,4V1L8,5L12,9V6A6,6 0 0,1 18,12C18,13 17.75,13.97 17.3,14.8L18.76,16.26C19.54,15.03 20,13.57 20,12A8,8 0 0,0 12,4Z" Fill="{DynamicResource AccentBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <MenuItem Header="{DynamicResource app_MenuExport}" Style="{StaticResource TitleItemStyle}" Click="DropdownItem_Click">
+                                        <MenuItem.Icon>
+                                            <Path Data="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20M12,19L16,15H13.5V12H10.5V15H8L12,19Z" Fill="{DynamicResource AccentBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                    <Separator Style="{StaticResource TitleSeparatorStyle}"/>
+                                    <MenuItem Header="{DynamicResource app_MenuReset}" Style="{StaticResource TitleItemStyle}" Click="DropdownItem_Click">
+                                        <MenuItem.Icon>
+                                            <Path Data="M12,5V1L7,6L12,11V7A6,6 0 0,1 18,13A6,6 0 0,1 12,19A6,6 0 0,1 6,13H4A8,8 0 0,0 12,21A8,8 0 0,0 20,13A8,8 0 0,0 12,5Z" Fill="{DynamicResource AccentBrush}" Stretch="Uniform" Width="14" Height="14"/>
+                                        </MenuItem.Icon>
+                                    </MenuItem>
+                                </ContextMenu>
+                            </Button.ContextMenu>
+                        </Button>
+                        <Button x:Name="btnToggleRows"
+                                Content="{DynamicResource app_BtnRows}"
+                                Tag="{StaticResource Icon_SwapRows}"
+                                Style="{StaticResource ModernButtonStyle}"
+                                Padding="14,5"
+                                Click="btnToggleRows_Click"
+                                ToolTip="{DynamicResource app_TipRows}"/>
+                    </StackPanel>
+                </DockPanel>
+
+                <TextBlock x:Name="lblDataGridTitle" Text="DataGrid" FlowDirection="LeftToRight" HorizontalAlignment="Left" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="2,0,0,5"/>
+                <DataGrid x:Name="dgSample" AutoGenerateColumns="False" HeadersVisibility="Column"
+                          CanUserAddRows="False" IsReadOnly="True" Height="156" Margin="0,0,0,12">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn x:Name="dgColId" Header="ID" Binding="{Binding Id}" Width="110"/>
+                        <DataGridTextColumn x:Name="dgColName" Header="Component" Binding="{Binding Name}" Width="*"/>
+                        <DataGridTextColumn x:Name="dgColSection" Header="Section" Binding="{Binding Category}" Width="140"/>
+                        <DataGridTextColumn x:Name="dgColStatus" Header="Status" Binding="{Binding Status}" Width="120"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+
+                <TextBlock x:Name="lblListViewTitle" Text="ListView (GridView)" FlowDirection="LeftToRight" HorizontalAlignment="Left" FontSize="11.5" FontWeight="SemiBold" Foreground="{DynamicResource TextSecondary}" Margin="2,0,0,5"/>
+                <ListView x:Name="lvSample" Height="148" ScrollViewer.HorizontalScrollBarVisibility="Disabled">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn x:Name="lvColId" Header="ID" Width="110" DisplayMemberBinding="{Binding Id}"/>
+                            <GridViewColumn x:Name="lvColName" Header="Component" Width="340" DisplayMemberBinding="{Binding Name}"/>
+                            <GridViewColumn x:Name="lvColSection" Header="Section" Width="150" DisplayMemberBinding="{Binding Category}"/>
+                            <GridViewColumn x:Name="lvColStatus" Header="Status" Width="130" DisplayMemberBinding="{Binding Status}"/>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+            </StackPanel>
+        </Border>
+
+        <!-- Card 4: Modern Focus & Keyboard Navigation Engine -->
+        <Border Style="{StaticResource CardBox}">
+            <DockPanel LastChildFill="False">
+                <StackPanel DockPanel.Dock="Left" VerticalAlignment="Center">
+                    <Border Background="{DynamicResource WindowBackground}" CornerRadius="5" Padding="10,4" HorizontalAlignment="Left" Margin="0,0,0,6">
+                        <TextBlock Text="{DynamicResource app_TagFocus}" FontSize="12" FontWeight="SemiBold" Foreground="{DynamicResource TextPrimary}"/>
+                    </Border>
+                    <TextBlock Text="{DynamicResource app_FocusHint}" FontSize="12" Foreground="{DynamicResource TextSecondary}"/>
+                </StackPanel>
+
+                <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Button Content="{DynamicResource app_BtnPrev}" Tag="{StaticResource Icon_Prev}" Style="{StaticResource ModernButtonStyle}" MinWidth="88" Margin="0,0,8,0" Click="btnNormalAction_Click"/>
+                    <Button Content="{DynamicResource app_BtnNext}" Tag="{StaticResource Icon_Next}" lumora:ButtonHelper.IconPlacement="Trailing" Style="{StaticResource ModernButtonStyle}" MinWidth="88" Margin="0,0,8,0" Click="btnNormalAction_Click"/>
+                    <Button Content="{DynamicResource app_BtnApply}" Tag="{StaticResource Icon_Check}" lumora:ButtonHelper.KeepIconLtr="True" Style="{StaticResource PrimaryButtonStyle}" MinWidth="88" Margin="0,0,8,0" Click="btnNormalAction_Click"/>
+                    <Button Content="{DynamicResource app_BtnDisabled}" Style="{StaticResource ModernButtonStyle}" MinWidth="84" IsEnabled="False"/>
+                </StackPanel>
+            </DockPanel>
+        </Border>
+    </StackPanel>
+</UserControl>

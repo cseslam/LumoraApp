@@ -1,0 +1,15 @@
+﻿<Application x:Class="LumoraApp.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:LumoraApp"
+             StartupUri="MainWindow.xaml">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <!-- Merge LumoraWpf base styles and shared application resources -->
+                <ResourceDictionary Source="LumoraWpf/LumoraStyles.xaml"/>
+                <ResourceDictionary Source="Themes/AppStyles.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

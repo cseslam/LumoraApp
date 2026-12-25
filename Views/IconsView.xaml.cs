@@ -35,6 +35,8 @@ namespace LumoraApp.Views
             string? query = txtIconSearch?.Text;
             if (txtIconSearchPlaceholder != null)
                 txtIconSearchPlaceholder.Visibility = string.IsNullOrEmpty(query) ? Visibility.Visible : Visibility.Collapsed;
+            if (BtnClearIconSearch != null)
+                BtnClearIconSearch.Visibility = string.IsNullOrEmpty(query) ? Visibility.Collapsed : Visibility.Visible;
 
             bool isAr = IsArabic;
             bool forceExpand = IsAutoExpandActive;
@@ -108,6 +110,13 @@ namespace LumoraApp.Views
         private void TxtIconSearch_TextChanged(object sender, TextChangedEventArgs e)
         {
             RefreshIconsGallery();
+        }
+
+        private void BtnClearIconSearch_Click(object sender, RoutedEventArgs e)
+        {
+            if (txtIconSearch == null) return;
+            txtIconSearch.Clear();
+            txtIconSearch.Focus();
         }
 
         private void IconCatChip_Checked(object sender, RoutedEventArgs e)

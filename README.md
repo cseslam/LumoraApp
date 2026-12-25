@@ -15,7 +15,7 @@ Open-source modern WPF UI & Shell framework (`LumoraWpf`) paired with an interac
   - **Demo:** Live switching of themes, languages, caption button styles (`Classic` / `Rounded`), AppMenu modes, modals, inputs, and `DataGrid`.
   - **Sidebar:** Live customization of sidebar expand/collapse, tooltip arrow style, active pill/bar style, and 3-way `SegmentedSwitch` density preview.
   - **Architecture:** Visual breakdown of the 10 modular sections.
-  - **Icons Gallery:** Searchable catalog of **141 vector Path/Geometry icons** with one-click Copy Data and Copy XAML.
+  - **Icons Gallery:** Searchable catalog of **144 vector Path/Geometry icons** with one-click Copy Data and Copy XAML.
   - **About:** MIT License viewer and attribution notice.
 - **Zero External UI Dependencies:** Pure `.NET 10` WPF + built-in JSON persistence via `LumoraCore`.
 
@@ -35,7 +35,7 @@ Released under the [MIT License](LICENSE) — free for personal and commercial u
 مكتبة وإطار عمل WPF عصري مفتوح المصدر (**`LumoraWpf`**) مرفق بتطبيق استعراض تفاعلي (**`LumoraApp`**) مبني على `.NET 10`:
 
 - **10 وحدات معمارية متكاملة:** الثيمات الفاتحة والداكنة، التدويل الفوري (`RTL/LTR`)، شريط العنوان المخصص، أيقونة شريط المهام والإقلاع، نوافذ `ModalDialog` و`MsgBox` و`ReportWindow`، الشريط الجانبي المتحرك، ومحرك الفوكس والتلميحات.
-- **معرض يضم 141 أيقونة متجهة:** بحث وتصنيف فوري ونسخ كود `Data` أو `XAML` بضغطة واحدة.
+- **معرض يضم 144 أيقونة متجهة:** بحث وتصنيف فوري ونسخ كود `Data` أو `XAML` بضغطة واحدة.
 - **تحميل التطبيق الجاهز (Releases):** [github.com/cseslam/LumoraApp/releases/latest](https://github.com/cseslam/LumoraApp/releases/latest)
 - **الدليل الكامل على الموقع:** [lumora.scoped.workers.dev/lumoraapp-docs.html](https://lumora.scoped.workers.dev/lumoraapp-docs.html)
 - **دليل المطور لدمج المكتبة:** [`LumoraWpf/README.md`](LumoraWpf/README.md)

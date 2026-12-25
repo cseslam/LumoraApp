@@ -146,7 +146,8 @@
     <sys:String x:Key="app_IconsCatStatus">Status &amp; Themes</sys:String>
     <sys:String x:Key="app_IconsCatSocial">Social &amp; Links</sys:String>
     <sys:String x:Key="app_IconsEmpty">No icons match your current filter.</sys:String>
-    <sys:String x:Key="app_IconsCount">141 icons</sys:String>
+    <sys:String x:Key="app_IconsCount">144 icons</sys:String>
+    <sys:String x:Key="app_IconsClearSearch">Clear search</sys:String>
     <sys:String x:Key="app_IconsCollapseAll">Collapse All</sys:String>
     <sys:String x:Key="app_IconsExpandAll">Expand All</sys:String>
     <sys:String x:Key="app_TipTitleMore">Quick TitleBar Menu</sys:String>
@@ -171,8 +172,8 @@
     <Geometry x:Key="Icon_Sun">M12,7A5,5 0 0,1 17,12A5,5 0 0,1 12,17A5,5 0 0,1 7,12A5,5 0 0,1 12,7M12,9A3,3 0 0,0 9,12A3,3 0 0,0 12,15A3,3 0 0,0 15,12A3,3 0 0,0 12,9M12,2L14.39,5.42C13.65,5.15 12.84,5 12,5C11.16,5 10.35,5.15 9.61,5.42L12,2M3.34,7L7.5,6.65C6.9,7.16 6.36,7.78 5.94,8.5C5.5,9.24 5.25,10 5.11,10.79L3.34,7M3.36,17L5.12,13.23C5.26,14 5.53,14.78 5.95,15.5C6.37,16.24 6.91,16.86 7.5,17.37L3.36,17M20.65,7L18.88,10.79C18.74,10 18.47,9.23 18.05,8.5C17.63,7.78 17.1,7.15 16.5,6.64L20.65,7M20.64,17L16.5,17.36C17.09,16.85 17.62,16.22 18.04,15.5C18.46,14.77 18.73,14 18.87,13.21L20.64,17M12,22L9.59,18.56C10.33,18.83 11.14,19 12,19C12.82,19 13.63,18.86 14.37,18.58L12,22Z</Geometry>
     <Geometry x:Key="Icon_Moon">M12,3A9,9 0 1,0 21,12C21,11.54 20.96,11.08 20.9,10.64A7,7 0 0,1 11.36,3.1C11.57,3.04 11.78,3 12,3Z</Geometry>
     <Geometry x:Key="Icon_Bell">M21,19V20H3V19L5,17V11C5,7.9 7.03,5.17 10,4.29C10,4.19 10,4.1 10,4A2,2 0 0,1 12,2A2,2 0 0,1 14,4C14,4.1 14,4.19 14,4.29C16.97,5.17 19,7.9 19,11V17L21,19M14,21A2,2 0 0,1 12,23A2,2 0 0,1 10,21</Geometry>
-    <Geometry x:Key="Icon_Rocket">M13.13,22.19L11.5,18.36C13.07,17.78 14.54,17 15.9,16.09L13.13,22.19M5.64,12.5L1.81,10.87L7.91,8.1C7,9.46 6.22,10.93 5.64,12.5M21.61,2.39C21.61,2.39 16.66,1.69 11,7.36C8.85,9.5 7.45,11.87 6.53,13.73L10.27,17.47C12.13,16.55 14.5,15.15 16.64,13C22.31,7.34 21.61,2.39 21.61,2.39M14.54,9.46C13.76,8.68 13.76,7.41 14.54,6.63C15.32,5.85 16.59,5.85 17.37,6.63C18.15,7.41 18.15,8.68 17.37,9.46C16.59,10.24 15.32,10.24 14.54,9.46M6.24,22L9.88,18.36C9.54,18.27 9.21,18.12 8.91,17.91L4.83,22H6.24M2,22H3.41L8.18,17.24L6.76,15.82L2,20.59V22M2,19.17L6.09,15.09C5.88,14.79 5.73,14.46 5.64,14.12L2,17.76V19.17Z</Geometry>
-    <Geometry x:Key="Icon_AutoStartup">M6.3,7.3 A1,1 0 0,1 7.7,8.7 A6.5,6.5 0 1,0 16.3,8.7 A1,1 0 0,1 17.7,7.3 A8.5,8.5 0 1,1 6.3,7.3 Z M12,2.2 L16.2,7.2 Q16.8,7.9 15.9,8.2 H13.3 V14.5 A1.3,1.3 0 0,1 10.7,14.5 V8.2 H8.1 Q7.2,7.9 7.8,7.2 Z</Geometry>
+    <Geometry x:Key="Icon_Rocket">M21.2,2.8 Q21.6,3.2 21.3,4.0 L15.1,20.4 Q14.6,21.6 13.7,20.5 L10.6,15.8 L16.9,7.1 L8.2,13.4 L3.5,10.3 Q2.4,9.4 3.6,8.9 L20.0,2.7 Q20.8,2.4 21.2,2.8 Z M8.5,17.2 L6.8,18.9 A1.0,1.0 0 0,1 5.4,17.5 L7.1,15.8 A1.0,1.0 0 0,1 8.5,17.2 Z</Geometry>
+    <Geometry x:Key="Icon_AutoStartup">M4.3,2.5 H9.2 A1.8,1.8 0 0,1 11,4.3 V9.2 A1.8,1.8 0 0,1 9.2,11 H4.3 A1.8,1.8 0 0,1 2.5,9.2 V4.3 A1.8,1.8 0 0,1 4.3,2.5 Z M14.8,2.5 H19.7 A1.8,1.8 0 0,1 21.5,4.3 V9.2 A1.8,1.8 0 0,1 19.7,11 H14.8 A1.8,1.8 0 0,1 13,9.2 V4.3 A1.8,1.8 0 0,1 14.8,2.5 Z M4.3,13 H9.2 A1.8,1.8 0 0,1 11,14.8 V19.7 A1.8,1.8 0 0,1 9.2,21.5 H4.3 A1.8,1.8 0 0,1 2.5,19.7 V14.8 A1.8,1.8 0 0,1 4.3,13 Z M13.5,13.6 Q13.5,12.7 14.3,13.2 L20.9,16.7 Q21.7,17.25 20.9,17.8 L14.3,21.3 Q13.5,21.8 13.5,20.9 Z</Geometry>
     <Geometry x:Key="Icon_Modal">M5,4 H19 A2,2 0 0,1 21,6 V18 A2,2 0 0,1 19,20 H5 A2,2 0 0,1 3,18 V6 A2,2 0 0,1 5,4 Z M19,17 A1,1 0 0,1 18,18 H6 A1,1 0 0,1 5,17 V8 H19 Z M9.4,10.6 H14.6 A1.2,1.2 0 0,1 15.8,11.8 V14.2 A1.2,1.2 0 0,1 14.6,15.4 H9.4 A1.2,1.2 0 0,1 8.2,14.2 V11.8 A1.2,1.2 0 0,1 9.4,10.6 Z</Geometry>
     <Geometry x:Key="Icon_MsgBox">M20,2H4A2,2 0 0,0 2,4V22L6,18H20A2,2 0 0,0 22,16V4A2,2 0 0,0 20,2M20,16H5.17L4,17.17V4H20V16M7,9H17V11H7V9M7,12H14V14H7V12M7,6H17V8H7V6Z</Geometry>
     <Geometry x:Key="Icon_Report">M19,3H14.82C14.4,1.84 13.3,1 12,1C10.7,1 9.6,1.84 9.18,3H5A2,2 0 0,0 3,5V19A2,2 0 0,0 5,21H19A2,2 0 0,0 21,19V5A2,2 0 0,0 19,3M12,3A1,1 0 0,1 13,4A1,1 0 0,1 12,5A1,1 0 0,1 11,4A1,1 0 0,1 12,3M10,17L6,13L7.41,11.59L10,14.17L16.59,7.58L18,9L10,17Z</Geometry>
@@ -495,6 +496,47 @@
                         <Trigger Property="IsMouseOver" Value="True">
                             <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
                             <Setter TargetName="bd" Property="BorderBrush" Value="{DynamicResource AccentBrush}"/>
+                        </Trigger>
+                        <Trigger Property="IsPressed" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+    <Style x:Key="SearchClearCircleBtnStyle" TargetType="Button">
+        <Setter Property="Background" Value="#18808080"/>
+        <Setter Property="Foreground" Value="{DynamicResource TextSecondary}"/>
+        <Setter Property="BorderThickness" Value="0"/>
+        <Setter Property="Width" Value="22"/>
+        <Setter Property="Height" Value="22"/>
+        <Setter Property="Cursor" Value="Hand"/>
+        <Setter Property="Focusable" Value="False"/>
+        <Setter Property="IsTabStop" Value="False"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="Button">
+                    <Border x:Name="bd"
+                            Background="{TemplateBinding Background}"
+                            CornerRadius="11"
+                            SnapsToDevicePixels="True">
+                        <Path Data="M 1.5,1.5 L 8.5,8.5 M 1.5,8.5 L 8.5,1.5"
+                              Stroke="{TemplateBinding Foreground}"
+                              StrokeThickness="1.7"
+                              StrokeStartLineCap="Round"
+                              StrokeEndLineCap="Round"
+                              FlowDirection="LeftToRight"
+                              Stretch="Uniform"
+                              Width="8.5" Height="8.5"
+                              HorizontalAlignment="Center"
+                              VerticalAlignment="Center"/>
+                    </Border>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsMouseOver" Value="True">
+                            <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonHoverBrush}"/>
+                            <Setter Property="Foreground" Value="{DynamicResource TextPrimary}"/>
                         </Trigger>
                         <Trigger Property="IsPressed" Value="True">
                             <Setter TargetName="bd" Property="Background" Value="{DynamicResource ButtonPressedBrush}"/>

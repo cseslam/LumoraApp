@@ -223,7 +223,13 @@ namespace Lumora.Wpf
         private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
 
         [DllImport("user32.dll")]
+        private static extern bool IsIconic(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
         private static extern bool SetForegroundWindow(IntPtr hWnd);
+
+        [DllImport("user32.dll")]
+        private static extern bool AllowSetForegroundWindow(int dwProcessId);
 
         [DllImport("user32.dll")]
         private static extern bool PostMessage(IntPtr hWnd, int Msg, IntPtr wParam, IntPtr lParam);
@@ -396,6 +402,9 @@ namespace Lumora.Wpf
 
             void PerformSave()
             {
+                if (window.WindowState == WindowState.Minimized)
+                    return;
+
                 bool isMax = window.WindowState == WindowState.Maximized;
                 Rect bounds = (window.WindowState == WindowState.Normal)
                     ? new Rect(window.Left, window.Top, window.Width, window.Height)
@@ -618,15 +627,7 @@ namespace Lumora.Wpf
             _instanceMutex = new Mutex(true, mutexName, out bool createdNew);
             if (!createdNew)
             {
-                // Signal first instance to bring its window to front
-                try
-                {
-                    using var showEvent = EventWaitHandle.OpenExisting(eventName);
-                    showEvent.Set();
-                }
-                catch { }
-
-                // Win32 fallback: activate existing process window
+                // Grant foreground activation permission and activate existing process window cleanly
                 try
                 {
                     Process currentProcess = Process.GetCurrentProcess();
@@ -634,15 +635,25 @@ namespace Lumora.Wpf
                     {
                         if (process.Id != currentProcess.Id)
                         {
+                            AllowSetForegroundWindow(process.Id);
                             IntPtr hWnd = process.MainWindowHandle;
                             if (hWnd != IntPtr.Zero)
                             {
-                                ShowWindow(hWnd, 9 /* SW_RESTORE */);
+                                if (IsIconic(hWnd))
+                                    ShowWindow(hWnd, 9 /* SW_RESTORE */);
                                 SetForegroundWindow(hWnd);
                             }
                             break;
                         }
                     }
+                }
+                catch { }
+
+                // Signal first instance to bring its window to front (handles hidden-in-tray state too)
+                try
+                {
+                    using var showEvent = EventWaitHandle.OpenExisting(eventName);
+                    showEvent.Set();
                 }
                 catch { }
 
@@ -665,12 +676,17 @@ namespace Lumora.Wpf
                                 var win = Application.Current.MainWindow;
                                 if (win != null)
                                 {
+                                    if (!win.IsVisible)
+                                        win.Show();
                                     if (win.WindowState == WindowState.Minimized)
-                                        win.WindowState = WindowState.Normal;
-                                    win.Show();
+                                    {
+                                        IntPtr hwnd = new WindowInteropHelper(win).Handle;
+                                        if (hwnd != IntPtr.Zero)
+                                            ShowWindow(hwnd, 9 /* SW_RESTORE */);
+                                        else
+                                            win.WindowState = WindowState.Normal;
+                                    }
                                     win.Activate();
-                                    win.Topmost = true;
-                                    win.Topmost = false;
                                     win.Focus();
                                 }
                             });

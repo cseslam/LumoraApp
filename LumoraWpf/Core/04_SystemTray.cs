@@ -316,6 +316,9 @@ namespace Lumora.Wpf
             [DllImport("user32.dll")]
             private static extern bool SetForegroundWindow(IntPtr hWnd);
 
+            [DllImport("user32.dll")]
+            private static extern bool ShowWindow(IntPtr hWnd, int nCmdShow);
+
             [DllImport("user32.dll", SetLastError = true)]
             private static extern IntPtr LoadIcon(IntPtr hInstance, IntPtr lpIconName);
 
@@ -392,6 +395,21 @@ namespace Lumora.Wpf
 
             private readonly bool _ownsIcon;
 
+            private static void RestoreAndActivate(Window window)
+            {
+                if (!window.IsVisible)
+                    window.Show();
+                if (window.WindowState == WindowState.Minimized)
+                {
+                    IntPtr hwnd = new WindowInteropHelper(window).Handle;
+                    if (hwnd != IntPtr.Zero)
+                        ShowWindow(hwnd, 9 /* SW_RESTORE */);
+                    else
+                        window.WindowState = WindowState.Normal;
+                }
+                window.Activate();
+            }
+
             public LumoraTrayIcon(
                 Window window,
                 string? tooltip = null,
@@ -447,20 +465,11 @@ namespace Lumora.Wpf
                     }
                     else
                     {
-                        if (window.WindowState == WindowState.Minimized)
-                            window.WindowState = WindowState.Normal;
-                        window.Show();
-                        window.Activate();
+                        RestoreAndActivate(window);
                     }
                 };
 
-                DoubleClick += _ =>
-                {
-                    window.Show();
-                    if (window.WindowState == WindowState.Minimized)
-                        window.WindowState = WindowState.Normal;
-                    window.Activate();
-                };
+                DoubleClick += _ => RestoreAndActivate(window);
 
                 window.Closing += (s, e) =>
                 {
@@ -538,13 +547,7 @@ namespace Lumora.Wpf
                     openIcon.SetResourceReference(System.Windows.Shapes.Path.FillProperty, "AccentBrush");
                 }
                 itemOpen.Icon = openIcon;
-                itemOpen.Click += (_, _) =>
-                {
-                    if (window.WindowState == WindowState.Minimized)
-                        window.WindowState = WindowState.Normal;
-                    window.Show();
-                    window.Activate();
-                };
+                itemOpen.Click += (_, _) => RestoreAndActivate(window);
 
                 // 2. Separator
                 var sep = new Separator();

@@ -187,6 +187,7 @@ LumoraCore.ApplyLanguage("system");               // Live Language switch for th
 
 | Module | Where to Call | Snippet |
 | :--- | :--- | :--- |
+| **SEC 03 • Single Instance** | `App.xaml.cs` *(before `base.OnStartup`)* | `if (!LumoraCore.SetInstanceMode(InstanceMode.Single)) return;` |
 | **SEC 04 • Tray & Startup** | `MainWindow.xaml.cs` *(after `InitializeComponent`)* / any C# event | `LumoraCore.AttachTrayIcon(this, "MyApp", closeToTray: true);`<br>`LumoraCore.SetStartupWithWindows(true);` |
 | **SEC 05 • Modal Dialog** | `MainWindow.xaml` *(last child before root `</Grid>`)* | `<lumora:ModalDialog x:Name="MyModal"/>`<br>`MyModal.Show();` |
 | **SEC 09 • Sidebar** | `MainWindow.xaml.cs` *(after `InitializeComponent`)* | `LumoraCore.AttachSidebar(SidebarBorder, SidebarCol, BtnHamburger);` |
@@ -377,6 +378,7 @@ LumoraCore.ApplyLanguage("system");               // تبديل اللغة فو�
 
 | الوحدة | مكان الاستدعاء | الكود الجاهز |
 | :--- | :--- | :--- |
+| **SEC 03 • النسخة الواحدة** | `App.xaml.cs` *(قبل `base.OnStartup`)* | `if (!LumoraCore.SetInstanceMode(InstanceMode.Single)) return;` |
 | **SEC 04 • التراي والإقلاع** | `MainWindow.xaml.cs` *(بعد `InitializeComponent`)* / أي حدث C# | `LumoraCore.AttachTrayIcon(this, "MyApp", closeToTray: true);`<br>`LumoraCore.SetStartupWithWindows(true);` |
 | **SEC 05 • الحوار المنبثق** | `MainWindow.xaml` *(آخر عنصر قبل `</Grid>` الرئيسي)* | `<lumora:ModalDialog x:Name="MyModal"/>`<br>`MyModal.Show();` |
 | **SEC 09 • الشريط الجانبي** | `MainWindow.xaml.cs` *(بعد `InitializeComponent`)* | `LumoraCore.AttachSidebar(SidebarBorder, SidebarCol, BtnHamburger);` |

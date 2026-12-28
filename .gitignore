@@ -7,6 +7,7 @@ publish/
 *.suo
 *.userosscache
 *.sln.docstates
+*.slnx
 
 # OS files
 Thumbs.db

@@ -53,6 +53,9 @@ namespace LumoraApp
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            if (!LumoraCore.SetInstanceMode(InstanceMode.Single))
+                return;
+
             base.OnStartup(e);
 
             // Load persisted application JSON settings
